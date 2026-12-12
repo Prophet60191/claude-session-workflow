@@ -2,7 +2,7 @@
 
 **Start a new Claude Code session and know where to pick up.**
 
-Session Workflow is a Claude Code plugin for projects you come back to over multiple sessions. It gives Claude a short orientation, a record of what changed, and a concrete next step, all in Markdown files you can read and edit yourself. You don't have to dig through old chats to remember why a decision was made or which check is still pending.
+Session Workflow gives you three Claude Code commands for projects you come back to over multiple sessions. It gives Claude a short orientation, a record of what changed, and a concrete next step, all in Markdown files you can read and edit yourself. You don't have to dig through old chats to remember why a decision was made or which check is still pending.
 
 `Onboard once → Work → Wrap → Resume next time`
 
@@ -10,26 +10,38 @@ Session Workflow is a Claude Code plugin for projects you come back to over mult
 
 | Command | Use it when | What it does |
 | --- | --- | --- |
-| `/session-workflow:onboard` | An existing project needs notes | Creates a concise `CLAUDE.md` and initializes `CHANGELOG.md`. Stops if either exists. |
-| `/session-workflow:resume` | You're returning to a project | Summarizes current state, the next action, and blockers without editing files. |
-| `/session-workflow:wrap` | You're ending a working session | Refreshes the short orientation and appends a dated outcome without rewriting history. |
+| `onboard` | An existing project needs notes | Creates a concise `CLAUDE.md` and initializes `CHANGELOG.md`. Stops if either exists. |
+| `resume` | You're returning to a project | Summarizes current state, the next action, and blockers without editing files. |
+| `wrap` | You're ending a working session | Refreshes the short orientation and appends a dated outcome without rewriting history. |
 
-## Try it in one session
+## Install
 
-Download or clone this repository. With [Claude Code](https://code.claude.com/docs/en/overview) installed, run the following **from the repository root** to use a disposable copy of the example:
+Download or clone this repository. From its root, copy the three command files into your personal Claude Code commands folder:
 
 ```sh
-PLUGIN_DIR="$PWD"
-DEMO_DIR="$(mktemp -d)"
-cp -R "$PLUGIN_DIR/examples/signal-garden/." "$DEMO_DIR/"
-cd "$DEMO_DIR"
-claude --plugin-dir "$PLUGIN_DIR"
+mkdir -p "$HOME/.claude/commands"
+cp -n commands/onboard.md commands/resume.md commands/wrap.md "$HOME/.claude/commands/"
 ```
 
-1. Run `/session-workflow:onboard`. Expect a short project overview in `CLAUDE.md` and a first entry in `CHANGELOG.md`.
-2. Run `/session-workflow:resume`. Expect a handoff without any file changes.
-3. Ask Claude to add a `germination_date` column to the fictional tray inventory, leaving unknown dates blank. Check that the file changed, then run `/session-workflow:wrap`.
-4. Exit Claude Code, run `claude --plugin-dir "$PLUGIN_DIR"` again from the same demo folder, and run `/session-workflow:resume`. Check whether it picks up the change and tells you what remains open.
+This skips existing files with the same names. Restart Claude Code, open your project, and type `/onboard`, `/resume`, or `/wrap`.
+
+No plugin is needed. If you installed the earlier plugin, you can uninstall it to remove the old prefixed entries. In a local Claude Code terminal session, the custom `/resume` reads project notes instead of opening the built-in chat picker; use `claude --resume` from your shell to reopen a past chat. See [Claude Code’s command and skill docs](https://code.claude.com/docs/en/skills) for how local commands are loaded.
+
+## Try it on a sample project
+
+After installing the commands, copy the fictional example into a temporary directory. Run this from the repository root:
+
+```sh
+DEMO_DIR="$(mktemp -d)"
+cp -R examples/signal-garden/. "$DEMO_DIR/"
+cd "$DEMO_DIR"
+claude
+```
+
+1. Run `/onboard` to create `CLAUDE.md` and `CHANGELOG.md`.
+2. Run `/resume` to get a handoff without changing any files.
+3. Ask Claude to add a `germination_date` column to the fictional tray inventory, leaving unknown dates blank. Then run `/wrap`.
+4. Restart Claude Code in the same demo folder and run `/resume` to pick up where you left off.
 
 ## What a handoff can look like
 
@@ -41,17 +53,6 @@ claude --plugin-dir "$PLUGIN_DIR"
 
 This is fictional output. A real handoff comes from the project's notes, not from a template pretending the work is done.
 
-## Keep it installed
-
-For a local clone, start Claude Code in the clone’s root and enter these commands:
-
-```text
-/plugin marketplace add .
-/plugin install session-workflow@session-workflow-marketplace
-```
-
-A published GitHub repository can also be added with `/plugin marketplace add OWNER/REPO`, substituting its actual owner and repository name. Use `/reload-plugins` if prompted or restart Claude Code, then open it at the root of the project you want to work on. No global registry, hooks, scheduled jobs, MCP server, or third-party dependencies are required. See [Anthropic's plugin documentation](https://code.claude.com/docs/en/plugins/overview).
-
 ## What belongs where
 
 - **`CLAUDE.md`**: stable orientation and a short, replaceable current state.
@@ -61,6 +62,6 @@ A published GitHub repository can also be added with `/plugin marketplace add OW
 
 ## What it doesn’t do
 
-You call these commands when you need them. The plugin does not import past chats or run in the background. The instructions guide Claude; they don’t replace its normal file permissions. Review the notes before committing, particularly in a public project. Never include credentials, identifiable records, backups, or raw conversation logs. The plugin's resume command reads project notes; it doesn't reopen a prior Claude conversation.
+You call these commands when you need them. The commands don’t import past chats or run in the background. The instructions guide Claude; they don’t replace its normal file permissions. Review the notes before committing, particularly in a public project. Never include credentials, identifiable records, backups, or raw conversation logs.
 
 See the [verification checklist](docs/verification.md) for maintainers.

@@ -1,5 +1,4 @@
 ---
-name: onboard
 description: Set up an existing project with a small CLAUDE.md and an initial CHANGELOG.md without overwriting existing notes.
 disable-model-invocation: true
 ---

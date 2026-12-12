@@ -1,5 +1,4 @@
 ---
-name: resume
 description: Read project notes and report the next action, blockers, and recent outcomes without changing files.
 disable-model-invocation: true
 ---

@@ -1,8 +1,0 @@
-{
-  "name": "session-workflow",
-  "version": "0.1.0",
-  "description": "Onboard, resume, and wrap up a Claude Code project with small, portable project notes.",
-  "author": {
-    "name": "Prophet60191"
-  }
-}

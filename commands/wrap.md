@@ -1,5 +1,4 @@
 ---
-name: wrap
 description: Close a meaningful session by updating the short project state, appending a dated outcome, and carrying forward next actions.
 disable-model-invocation: true
 ---
