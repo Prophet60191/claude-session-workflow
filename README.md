@@ -14,6 +14,8 @@ Session Workflow gives you three Claude Code commands for projects you come back
 | `resume` | You're returning to a project | Summarizes current state, the next action, and blockers without editing files. |
 | `wrap` | You're ending a working session | Refreshes the short orientation and appends a dated outcome without rewriting history. |
 
+For `/resume`, you can say which project you want: `/resume Signal Garden`. If a name could mean more than one repo, paste its full URL: `/resume https://github.com/OWNER/REPO`. A URL identifies the repository; it does not clone it. You can also give the local folder path. If the right project is already open, `/resume` on its own still works.
+
 ## Install
 
 Download or clone this repository. From its root, copy the three command files into your personal Claude Code commands folder:
